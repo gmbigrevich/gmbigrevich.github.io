@@ -6,23 +6,33 @@
   <title>German Bigrevich | Portfolio</title>
   <meta name="description" content="Portfolio de German Bigrevich, estudiante avanzado en Seguridad Informática (UCASAL) y Analista de ciberseguridad: seguridad defensiva, redes e infraestructura y capacitación en ciberseguridad.">
 
-  <!-- SECURITY: Content Security Policy (CSP) restrictiva, aplicada por <meta>.
+  <!-- SECURITY: Content Security Policy (CSP) aplicada por <meta>. Es la misma en todas las páginas.
        - default-src 'none': cada tipo de recurso debe habilitarse a mano.
-       - Sin 'unsafe-inline': los estilos viven en index.css.
-       - require-trusted-types-for 'script': bloquea innerHTML aun si corriendo
-         JS inyectado. Lucide construye el SVG por DOM, no por strings, asi que no le afecta.
-       - script fijado por version + SRI (integrity) en la etiqueta <script> de lucide.
-       - img-src solo 'self': las imagenes son locales (ccstc.png / coursera.png). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; media-src 'none'; require-trusted-types-for 'script';">
+       - Sin script-src: el sitio no usa JavaScript, así que no se ejecuta ningún script, propio o inyectado.
+       - Estilos, fuentes e imágenes solo desde 'self': no hay servidores de terceros.
+       - base-uri y form-action en 'none': nadie puede redirigir los enlaces relativos ni agregar formularios.
+       - frame-ancestors no funciona en <meta>; requiere un header HTTP, que GitHub Pages no permite configurar. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 
   <!-- SECURITY: Referrer Policy (refuerzo; como header HTTP es mas fuerte) -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Fuentes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  
+  <!-- Vista previa al compartir (WhatsApp, LinkedIn, Facebook, X, Telegram). Las direcciones deben ser absolutas.
+       La imagen mide 1200x630 y pesa menos de 300 KB, para que WhatsApp la muestre. -->
+  <link rel="canonical" href="https://gmbigrevich.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="German Bigrevich">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://gmbigrevich.github.io/">
+  <meta property="og:title" content="German Bigrevich | Portfolio">
+  <meta property="og:description" content="Seguridad defensiva, redes e infraestructura y capacitación en ciberseguridad.">
+  <meta property="og:image" content="https://gmbigrevich.github.io/compartir-portada.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="German Bigrevich. Protejo redes, analizo riesgos y construyo comunidad.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Hoja de Estilos Externa -->
   <link rel="stylesheet" href="./index.css">
 </head>
@@ -31,7 +41,7 @@
   <header>
     <div class="container">
       <nav>
-        <a href="#" class="logo"><i data-lucide="shield-check" width="24" height="24"></i> Info<span>.</span>Sec</a>
+        <a href="#" class="logo"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="./iconos.svg#shield-check"></use></svg> Info<span>.</span>Sec</a>
         <div class="nav-links">
           <a href="#about">01. Perfil</a>
           <a href="#projects">02. Proyectos</a>
@@ -47,11 +57,11 @@
     <!-- HERO SECTION -->
     <section id="hero" class="container">
       <div>
-        <span class="hero-greeting"><i data-lucide="lock" width="20" height="20"></i> Secure Connection Established</span>
+        <span class="hero-greeting"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#lock"></use></svg> Secure Connection Established</span>
         <h1 class="hero-title">Hola, soy German <span>Protejo redes, analizo riesgos y construyo comunidad.</span></h1>
         <p class="hero-desc">Estudiante avanzado en la Tecnicatura en Seguridad Informática de UCASAL. Mi principal objetivo es convertirme en Analista de Ciberseguridad y desempeñarme en Centros de Operaciones de Seguridad (SOC). Soy papá, amante de los videojuegos y del cine de terror.</p>
         <a href="#projects" class="btn btn-primary">
-          <i data-lucide="network" width="20" height="20"></i> Ver Iniciativas
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#network"></use></svg> Ver Iniciativas
         </a>
       </div>
     </section>
@@ -68,11 +78,11 @@
           <p>Engrosar mi conocimiento con certificaciones no sirve de nada sin la práctica, por ello exploro y completo laboratorios prácticos en LetsDefend y TryHackMe para comprender la operatividad de un analista, los riesgos cibernéticos, las formas de mitigarlos y qué estrategias son más efectivas dependiendo del entorno.</p>
           
           <div class="tech-stack">
-            <span class="tech-tag"><i data-lucide="file-check-2" width="16"></i> ISO/IEC 27001</span>
-            <span class="tech-tag"><i data-lucide="network" width="16"></i> Cisco CCNA / CCST</span>
-            <span class="tech-tag"><i data-lucide="graduation-cap" width="16"></i> Capacitaciones</span> 
-            <span class="tech-tag"><i data-lucide="users" width="16"></i> Liderazgo TI</span>
-            <span class="tech-tag"><i data-lucide="shield-alert" width="16"></i> Seguridad Defensiva</span>
+            <span class="tech-tag"><svg class="icon" width="16" height="24" aria-hidden="true"><use href="./iconos.svg#file-check-2"></use></svg> ISO/IEC 27001</span>
+            <span class="tech-tag"><svg class="icon" width="16" height="24" aria-hidden="true"><use href="./iconos.svg#network"></use></svg> Cisco CCNA / CCST</span>
+            <span class="tech-tag"><svg class="icon" width="16" height="24" aria-hidden="true"><use href="./iconos.svg#graduation-cap"></use></svg> Capacitaciones</span> 
+            <span class="tech-tag"><svg class="icon" width="16" height="24" aria-hidden="true"><use href="./iconos.svg#users"></use></svg> Liderazgo TI</span>
+            <span class="tech-tag"><svg class="icon" width="16" height="24" aria-hidden="true"><use href="./iconos.svg#shield-alert"></use></svg> Seguridad Defensiva</span>
           </div>
         </div>
       </div>
@@ -88,13 +98,30 @@
           <!-- Cybermind -->
           <article class="project-card">
             <div class="project-icon">
-              <i data-lucide="brain-circuit" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#brain-circuit"></use></svg>
             </div>
             <h3 class="project-title">Cybermind (Co-fundador)</h3>
             <p class="project-desc">Iniciativa dedicada a la educación y concientización en Ciberseguridad en Argentina. Desarrollamos contenido, recursos y un entorno donde la seguridad de la información se vuelve accesible para todos.</p>
             <div class="project-links">
               <a href="https://cybermind-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Visitar Portal de Cybermind">
-                <i data-lucide="external-link" width="20" height="20"></i> Visitar Portal
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#external-link"></use></svg> Visitar Portal
+              </a>
+            </div>
+          </article>
+
+          <!-- Athena ActiveShield -->
+          <article class="project-card">
+            <div class="project-icon">
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#radar"></use></svg>
+            </div>
+            <h3 class="project-title">Athena ActiveShield</h3>
+            <p class="project-desc">Simulador para practicar como analista SOC de nivel 1 en el ámbito público de Chubut, con 96 casos en 32 organismos. Tiene dificultad progresiva y guardias en tiempo real. Es un proyecto educativo de Grupo Athena: no es un sitio oficial y los incidentes son inventados.</p>
+            <div class="project-links">
+              <a href="https://gmbigrevich.github.io/athena-activeshield/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Abrir el simulador Athena ActiveShield">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#external-link"></use></svg> Abrir Simulador
+              </a>
+              <a href="https://github.com/gmbigrevich/athena-activeshield" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Ver el código de Athena ActiveShield en GitHub">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#code-xml"></use></svg> Ver Código
               </a>
             </div>
           </article>
@@ -102,7 +129,7 @@
           <!-- Encargado de Informática, Sistemas e Infraestructura -->
           <article class="project-card">
             <div class="project-icon">
-              <i data-lucide="server" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#server"></use></svg>
             </div>
             <h3 class="project-title">Encargado de Informática, Sistemas e Infraestructura</h3>
             <p class="project-desc">Lidero el Departamento de Informática y Sistemas en mi organismo provincial, donde gestiono y monitoreo la arquitectura de red UniFi en mesh, aplico mejoras sustanciales a la conectividad y modernización de la infraestructura TI, y coordino el soporte técnico operativo y el asesoramiento tecnológico institucional.</p>
@@ -111,7 +138,7 @@
           <!-- Formación de grupos defensivos -->
           <article class="project-card">
             <div class="project-icon">
-              <i data-lucide="shield-alert" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#shield-alert"></use></svg>
             </div>
             <h3 class="project-title">Formación de grupos defensivos</h3>
             <p class="project-desc">Planificación y estrategia de conformación de equipos de seguridad defensiva (Blue Team), integrando análisis de riesgos, normativa ISO/IEC 27001, respuesta ante incidentes y planes educativos con proyección laboral.</p>
@@ -135,13 +162,13 @@
               </a>
             </div>
             <div class="project-icon">
-              <i data-lucide="shield-check" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#shield-check"></use></svg>
             </div>
             <h3 class="project-title">Cisco CCST Cybersecurity</h3>
             <p class="project-desc">Certificación oficial expedida por Cisco que valida los conocimientos esenciales en seguridad de la información, monitoreo de incidentes, protección de terminales y principios de defensa operativa.</p>
             <div class="project-links">
               <a href="https://www.credly.com/badges/d03bb7bb-a938-43fe-a21a-982b9f1fd22c/embedded" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Verificar credencial Cisco CCST en Credly">
-                <i data-lucide="external-link" width="20" height="20"></i> Verificar Credencial
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#external-link"></use></svg> Verificar Credencial
               </a>
             </div>
           </article>
@@ -154,13 +181,13 @@
               </a>
             </div>
             <div class="project-icon">
-              <i data-lucide="award" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#award"></use></svg>
             </div>
             <h3 class="project-title">Administración de sistemas y servicios de infraestructura de TI</h3>
             <p class="project-desc">Certificación expedida por Google y Coursera junto a Fundación Compromiso que valida conocimientos en gestión integral de recursos de TI en infraestructura y nube, administración de usuarios mediante Active Directory, implementación de políticas de backups y diseño de planes de recuperación para restablecer la infraestructura ante posibles desastres.</p>
             <div class="project-links">
               <a href="https://coursera.org/verify/NVGYVPNXK1TA" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Verificar credencial en Coursera">
-                <i data-lucide="external-link" width="20" height="20"></i> Verificar Credencial
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#external-link"></use></svg> Verificar Credencial
               </a>
             </div>
           </article>
@@ -177,13 +204,13 @@
         <div class="projects-grid">
           <article class="project-card">
             <div class="project-icon">
-              <i data-lucide="book-open" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#book-open"></use></svg>
             </div>
             <h3 class="project-title">Publicaciones y Análisis InfoSec</h3>
             <p class="project-desc">Espacio dedicado a la redacción de artículos técnicos, análisis de casos prácticos, guías sobre normativas de seguridad (ISO/IEC 27001), gestión de redes y reflexiones sobre defensa operativa.</p>
             <div class="project-links">
               <a href="./articulos.html" class="btn btn-outline" aria-label="Ver todos los artículos publicados">
-                <i data-lucide="arrow-right" width="20" height="20"></i> Explorar Artículos
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#arrow-right"></use></svg> Explorar Artículos
               </a>
             </div>
           </article>
@@ -199,8 +226,8 @@
         <p class="hero-desc contact-lead">Estoy abierto a nuevos desafíos y oportunidades laborales en <strong>Seguridad Defensiva</strong>, <strong>Administración de Redes e Infraestructura</strong> o <strong>Capacitación en Ciberseguridad</strong>. Si buscas un perfil proactivo que lidera con el ejemplo, hablemos.</p>
         
         <!-- Botón de contacto -->
-        <a href="mailto:parz1val93@proton.me" id="secure-contact" class="btn btn-primary">
-          <i data-lucide="mail" width="20" height="20"></i> Enviar PING
+        <a href="mailto:gmbigrevich@gmail.com" id="secure-contact" class="btn btn-primary">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#mail"></use></svg> Enviar PING
         </a>
 
         <div class="social-links">
@@ -218,7 +245,7 @@
             </svg>
           </a>
           <a href="https://cybermind-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Cybermind">
-            <i data-lucide="globe" width="24" height="24"></i>
+            <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./iconos.svg#globe"></use></svg>
           </a>
         </div>
       </div>
@@ -227,13 +254,9 @@
 
   <footer>
     <div class="container">
-      <p>Connection encrypted. Built with <i data-lucide="coffee" width="14" height="14" class="footer-icon"></i> &amp; curiosity &copy; 2026</p>
+      <p>Connection encrypted. Built with <svg class="icon footer-icon" width="14" height="14" aria-hidden="true"><use href="./iconos.svg#coffee"></use></svg> &amp; curiosity &copy; 2026</p>
     </div>
   </footer>
 
-  <!-- Script Externo: versión fijada + SRI para evitar ejecución de código alterado -->
-  <script src="https://unpkg.com/lucide@1.52.0/dist/umd/lucide.min.js" integrity="sha384-SSRIJfpvnhji4rCcULgpNXRJjQ9P/odU9OaWxSumsZiokvJ7zAu4PGQVWyWxTG3u" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <!-- Script Propio -->
-  <script src="./index.js" defer></script>
 </body>
 </html>
