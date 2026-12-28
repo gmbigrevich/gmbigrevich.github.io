@@ -6,18 +6,32 @@
   <title>Artículos & Proyectos | German "parzival" Bigrevich</title>
   <meta name="description" content="Artículos y proyectos de German Bigrevich: seguridad defensiva, análisis de riesgos, laboratorios prácticos e iniciativas de ciberseguridad.">
 
-  <!-- SECURITY: Content Security Policy (CSP) restrictiva, aplicada por <meta>.
-       Idéntica a la de index.html: default-src 'none', sin 'unsafe-inline',
-       require-trusted-types-for 'script', lucide con versión fijada + SRI. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; media-src 'none'; require-trusted-types-for 'script';">
+  <!-- SECURITY: Content Security Policy (CSP) aplicada por <meta>. Es la misma en todas las páginas.
+       - default-src 'none': cada tipo de recurso debe habilitarse a mano.
+       - Sin script-src: el sitio no usa JavaScript, así que no se ejecuta ningún script, propio o inyectado.
+       - Estilos, fuentes e imágenes solo desde 'self': no hay servidores de terceros.
+       - base-uri y form-action en 'none': nadie puede redirigir los enlaces relativos ni agregar formularios.
+       - frame-ancestors no funciona en <meta>; requiere un header HTTP, que GitHub Pages no permite configurar. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 
   <!-- SECURITY: Referrer Policy (refuerzo; como header HTTP es mas fuerte) -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Fuentes (mismas que la página principal) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Vista previa al compartir (WhatsApp, LinkedIn, Facebook, X, Telegram). Las direcciones deben ser absolutas.
+       La imagen mide 1200x630 y pesa menos de 300 KB, para que WhatsApp la muestre. -->
+  <link rel="canonical" href="https://gmbigrevich.github.io/articulos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="German Bigrevich">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://gmbigrevich.github.io/articulos.html">
+  <meta property="og:title" content="Artículos y proyectos | German Bigrevich">
+  <meta property="og:description" content="Escritos, guías y proyectos de ciberseguridad.">
+  <meta property="og:image" content="https://gmbigrevich.github.io/compartir-portada.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="German Bigrevich. Protejo redes, analizo riesgos y construyo comunidad.">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Hojas de estilos: la misma de la portada + estilos exclusivos de esta página -->
   <link rel="stylesheet" href="./index.css">
@@ -28,7 +42,7 @@
   <header>
     <div class="container">
       <nav>
-        <a href="./index.html" class="logo"><i data-lucide="shield-check" width="24" height="24"></i> Info<span>.</span>Sec</a>
+        <a href="./index.html" class="logo"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="./iconos.svg#shield-check"></use></svg> Info<span>.</span>Sec</a>
         <div class="nav-links">
           <a href="./index.html#about">01. Perfil</a>
           <a href="./index.html#projects">02. Experiencias &amp; Proyectos</a>
@@ -44,7 +58,7 @@
     <!-- ENCABEZADO DE LA SUBPÁGINA (mismo estilo que el hero, sin 100vh) -->
     <section id="page-hero" class="container">
       <div>
-        <span class="hero-greeting"><i data-lucide="book-open" width="20" height="20"></i> Accediendo a la base de conocimiento...</span>
+        <span class="hero-greeting"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#book-open"></use></svg> Accediendo a la base de conocimiento...</span>
         <h1 class="hero-title">Artículos <span>Escritos, guías y proyectos de ciberseguridad.</span></h1>
         <p class="hero-desc">Recopilación de artículos, análisis y proyectos sobre seguridad defensiva, respuesta a incidentes y las iniciativas en las que participo.</p>
       </div>
@@ -66,7 +80,7 @@
                 <p class="article-item__desc">Resumen breve del contenido del artículo.</p>
               </div>
               <a href="#" class="article-item__link" aria-label="Leer artículo: Título del artículo">
-                <i data-lucide="arrow-right" width="24" height="24"></i>
+                <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./iconos.svg#arrow-right"></use></svg>
               </a>
             </article>
           -->
@@ -78,7 +92,7 @@
               <p class="article-item__desc">Por qué la ciberseguridad defensiva importa: qué hace un Blue Team, cómo se diferencia del Red Team, sus roles y responsabilidades, y cómo se defiende antes, durante y después de un incidente.</p>
             </div>
             <a href="./blue-team-la-importancia-de-defender-el-mundo-digital.html" class="article-item__link" aria-label="Leer artículo: Blue Team: la importancia de defender el mundo digital">
-              <i data-lucide="arrow-right" width="24" height="24"></i>
+              <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./iconos.svg#arrow-right"></use></svg>
             </a>
           </article>
         </div>
@@ -95,13 +109,30 @@
           <!-- Cybermind -->
           <article class="project-card">
             <div class="project-icon">
-              <i data-lucide="brain-circuit" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#brain-circuit"></use></svg>
             </div>
             <h3 class="project-title">Cybermind (Co-fundador)</h3>
             <p class="project-desc">Iniciativa dedicada a la educación y concientización en Ciberseguridad en Argentina. Desarrollamos contenido, recursos y un entorno donde la seguridad de la información se vuelve accesible para todos.</p>
             <div class="project-links">
               <a href="https://cybermind-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Visitar Portal de Cybermind">
-                <i data-lucide="external-link" width="20" height="20"></i> Visitar Portal
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#external-link"></use></svg> Visitar Portal
+              </a>
+            </div>
+          </article>
+
+          <!-- Athena ActiveShield -->
+          <article class="project-card">
+            <div class="project-icon">
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#radar"></use></svg>
+            </div>
+            <h3 class="project-title">Athena ActiveShield</h3>
+            <p class="project-desc">Simulador para practicar como analista SOC de nivel 1 en el ámbito público de Chubut, con 96 casos en 32 organismos. Tiene dificultad progresiva y guardias en tiempo real. Es un proyecto educativo de Grupo Athena: no es un sitio oficial y los incidentes son inventados.</p>
+            <div class="project-links">
+              <a href="https://gmbigrevich.github.io/athena-activeshield/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Abrir el simulador Athena ActiveShield">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#external-link"></use></svg> Abrir Simulador
+              </a>
+              <a href="https://github.com/gmbigrevich/athena-activeshield" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Ver el código de Athena ActiveShield en GitHub">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#code-xml"></use></svg> Ver Código
               </a>
             </div>
           </article>
@@ -109,7 +140,7 @@
           <!-- Encargado de Informática, Sistemas e Infraestructura -->
           <article class="project-card">
             <div class="project-icon">
-              <i data-lucide="server" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#server"></use></svg>
             </div>
             <h3 class="project-title">Encargado de Informática, Sistemas e Infraestructura</h3>
             <p class="project-desc">Lidero el Departamento de Informática y Sistemas en mi organismo provincial, donde gestiono y monitoreo la arquitectura de red UniFi en mesh, aplico mejoras sustanciales a la conectividad y modernización de la infraestructura TI, y coordino el soporte técnico operativo y el asesoramiento tecnológico institucional.</p>
@@ -118,7 +149,7 @@
           <!-- Formación de grupos defensivos -->
           <article class="project-card">
             <div class="project-icon">
-              <i data-lucide="shield-alert" width="40" height="40"></i>
+              <svg class="icon" width="40" height="40" aria-hidden="true"><use href="./iconos.svg#shield-alert"></use></svg>
             </div>
             <h3 class="project-title">Formación de grupos defensivos</h3>
             <p class="project-desc">Planificación y estrategia de conformación de equipos de seguridad defensiva (Blue Team), integrando análisis de riesgos, normativa ISO/IEC 27001, respuesta ante incidentes y planes educativos con proyección laboral.</p>
@@ -133,7 +164,7 @@
         <h2 class="section-title">03. Volver</h2>
         <span class="section-subtitle">Volver a la página principal</span>
         <a href="./index.html" class="btn btn-primary">
-          <i data-lucide="corner-up-left" width="20" height="20"></i> Volver al Inicio
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./iconos.svg#corner-up-left"></use></svg> Volver al Inicio
         </a>
       </div>
     </section>
@@ -141,13 +172,9 @@
 
   <footer>
     <div class="container">
-      <p>Connection encrypted. Built with <i data-lucide="coffee" width="14" height="14" class="footer-icon"></i> &amp; curiosity &copy; 2026</p>
+      <p>Connection encrypted. Built with <svg class="icon footer-icon" width="14" height="14" aria-hidden="true"><use href="./iconos.svg#coffee"></use></svg> &amp; curiosity &copy; 2026</p>
     </div>
   </footer>
 
-  <!-- Script Externo: versión fijada + SRI para evitar ejecución de código alterado (idéntico a index.html) -->
-  <script src="https://unpkg.com/lucide@1.52.0/dist/umd/lucide.min.js" integrity="sha384-SSRIJfpvnhji4rCcULgpNXRJjQ9P/odU9OaWxSumsZiokvJ7zAu4PGQVWyWxTG3u" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <!-- Script Propio -->
-  <script src="./index.js" defer></script>
 </body>
 </html>
