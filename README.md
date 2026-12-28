@@ -29,7 +29,7 @@ Te invito a conocer los proyectos que impulso junto a otros profesionales y estu
 ## 📞 Contacto y Redes
 Si buscas sumar a tu equipo a un perfil Defensivo (Blue Team), Analista SOC, Administrador de Redes Seguras o Auditor Junior (ISO/IEC 27001):
 
-*   **Email:** [parz1val93@proton.me](mailto:parz1val93@proton.me)
+*   **Email:** [gmbigrevich@gmail.com](mailto:gmbigrevich@gmail.com)
 *   **LinkedIn:** [German Miguel Bigrevich](https://www.linkedin.com/in/gmbigrevich/)
 *   **GitHub:** [gmbigrevich](https://github.com/gmbigrevich)
 
